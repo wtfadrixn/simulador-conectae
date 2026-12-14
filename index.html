@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectaê · Simulador de Orçamentos</title>
+<meta name="theme-color" content="#0f1110">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1.3.0">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="#simular" aria-label="Conectaê, ir para Simular"><img src="logo.png?v=1.3.0" alt="Conectaê" width="640" height="165"></a>
+  <span class="sub">Simulador de Orçamentos</span>
+  <nav aria-label="Principal">
+    <a href="#simular" id="tab-simular" aria-current="page">Simular</a>
+    <a href="#historico" id="tab-historico">Histórico</a>
+  </nav>
+  <button id="install" type="button" hidden>Instalar app</button>
+  <details id="ios-help" class="ios" hidden>
+    <summary>Como instalar no iPhone</summary>
+    <ol>
+      <li>Abra o simulador no Safari.</li>
+      <li>Toque em Compartilhar → Adicionar à Tela de Início.</li>
+      <li>Se aparecer “Abrir como App da Web”, ative a opção e toque em Adicionar.</li>
+    </ol>
+  </details>
+</header>
+<div id="update" class="banner" role="status" hidden>Nova versão disponível. <button id="update-btn" type="button">Atualizar agora</button></div>
+<main id="conteudo" tabindex="-1">
+<section id="view-simular" aria-labelledby="h-simular">
+  <h1 id="h-simular">Simular orçamento</h1>
+  <div class="grid">
+    <div class="card">
+      <h2>Escopo e custos</h2>
+      <form id="budget" novalidate>
+        <label>Nome do projeto<input name="project" maxlength="100" autocomplete="off" placeholder="Ex.: Landing da Arena ACE"></label>
+        <fieldset><legend class="sr">Itens do escopo</legend><div class="items"><div class="item head" aria-hidden="true"><span>Item</span><span>Qtd.</span><span>Horas por item</span></div><div id="items"></div></div></fieldset>
+        <div class="numbers">
+          <label>Custo por hora (R$)<input name="rate" type="number" inputmode="decimal" min="0.01" max="100000" step=".01" value="70"></label>
+          <label>Gastos extras (R$)<input name="extra" type="number" inputmode="decimal" min="0" max="1000000" step=".01" value="0"></label>
+          <label>Margem sobre a venda (%)<input name="margin" type="number" inputmode="decimal" min="0" max="99.9" step=".1" value="25"></label>
+        </div>
+        <div id="errors" class="error" role="alert" tabindex="-1" hidden></div>
+        <button class="primary" type="submit">Calcular orçamento</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Orçamento calculado</h2>
+      <p id="empty">Preencha o escopo e calcule para ver o preço sugerido.</p>
+      <div id="result" hidden>
+        <div id="stale" class="banner warn" hidden>O formulário mudou. Calcule novamente para copiar ou salvar.</div>
+        <div class="price-box"><p class="price-label">Preço sugerido</p>
+        <p class="price" id="price"></p></div>
+        <div class="metrics"><div><small>Horas estimadas</small><strong id="hours"></strong></div><div><small>Custo interno</small><strong id="cost"></strong></div></div>
+        <p class="note">Cálculo antes de taxas e impostos.</p>
+        <label>Mensagem para o cliente (editável)<textarea id="proposal" rows="9"></textarea></label>
+        <div class="actions"><button id="copy" class="primary" type="button">Copiar proposta</button><button id="save" type="button">Salvar no histórico</button></div>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<section id="view-historico" aria-labelledby="h-hist" hidden>
+  <h1 id="h-hist">Histórico de orçamentos</h1>
+  <p class="lead">Registre as horas reais após concluir cada projeto. Os dados ficam só neste navegador.</p>
+  <p id="hist-status" role="status" aria-live="polite"></p>
+  <div class="wrap"><div id="history"></div></div>
+  <p id="count"></p>
+</section>
+</main>
+<script src="app.js?v=1.3.0" defer></script>
+</body>
+</html>
