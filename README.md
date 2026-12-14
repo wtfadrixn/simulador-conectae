@@ -1,5 +1,7 @@
 # Simulador de Orçamentos da Conectaê (PWA)
 
+**Aplicação publicada:** [simulador-conectae.vercel.app](https://simulador-conectae.vercel.app/)
+
 Ferramenta para orçar landing pages, instalável e usável offline. Horas estimadas = soma de quantidade × horas por unidade. Custo interno = horas × custo por hora + extras. Preço sugerido = custo ÷ (1 − margem/100), arredondado para cima ao centavo. O cálculo é feito em centavos e **fica antes de taxas e impostos**. Os valores iniciais são exemplos editáveis.
 
 ## Funcionalidades
